@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>hihi player</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <!-- One compact player. Search and list buttons unfold extra panels; the window grows to fit (ResizeObserver in main.ts).
+         Buttons with data-icon get their SVG icon from src/icons.ts. -->
+    <main class="card" id="card">
+      <!-- "Touches LCD": cover + a little LCD screen, then one row of keys, like an old MP3 player. -->
+      <div class="top">
+        <div class="cover-box">
+          <img id="cover" alt="" hidden />
+          <span data-icon="music"></span>
+        </div>
+        <div class="screen">
+          <div class="lcd">
+            <span id="trackno">track --/--</span>
+            <span id="now">-0:00</span>
+            <!-- No title bar: our own minimize / close, tucked in the LCD corner. -->
+            <span class="win-keys">
+              <button id="min" class="icon" data-icon="minus" aria-label="Minimize"></button>
+              <button id="close" class="icon" data-icon="x" aria-label="Close"></button>
+            </span>
+          </div>
+          <h1 id="title" class="marquee">Nothing playing yet</h1>
+          <p id="artist">search to add a song</p>
+          <input id="seek" type="range" min="0" max="0" step="1" value="0" aria-label="Seek" />
+        </div>
+      </div>
+
+      <div class="keys">
+        <button id="prev" data-icon="prev" aria-label="Previous"></button>
+        <button id="play" class="main-key" data-icon="play" aria-label="Play" disabled></button>
+        <button id="next" data-icon="next" aria-label="Next"></button>
+        <button id="fav" data-icon="heart" aria-label="Add to favorites" aria-pressed="false" disabled></button>
+        <button id="loop" data-icon="loop" aria-label="Repeat this song" aria-pressed="false"></button>
+        <button id="search-btn" data-icon="search" aria-label="Search or paste a link" aria-expanded="false"></button>
+        <button id="queue-btn" data-icon="list" aria-label="Queue and favorites" aria-expanded="false"></button>
+        <button id="pin" data-icon="pin" aria-label="Keep on top" aria-pressed="false"></button>
+      </div>
+
+      <!-- Info bar: volume left, spectrum in the middle, a message (or the next song) right. -->
+      <div class="infobar">
+        <label class="volume"><span data-icon="volume"></span>
+          <input id="volume" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume" />
+        </label>
+        <canvas id="spectrum" width="120" height="16" aria-hidden="true"></canvas>
+        <p id="status" role="status"></p>
+        <p id="upnext" class="marquee"></p>
+      </div>
+
+      <section id="search-panel" class="panel" hidden>
+        <form id="link-form">
+          <input id="link" type="text" placeholder="Song, video link or playlist link" aria-label="Search, or a YouTube video or playlist link" required />
+          <button type="submit" class="soft" data-icon="go" aria-label="Go"></button>
+        </form>
+        <ol id="results" class="list" aria-label="Search results"></ol>
+      </section>
+
+      <section id="queue-panel" class="panel" hidden>
+        <!-- Tabs: Queue, Favorites, then one per imported playlist (filled by renderList). -->
+        <div class="view-bar">
+          <div id="view" class="tabs" role="tablist" aria-label="Show"></div>
+          <button id="add-all" hidden>Add all</button>
+          <button id="delete-playlist" hidden>Delete</button>
+        </div>
+        <ol id="list" class="list"></ol>
+        <p id="empty" class="empty"></p>
+        <div class="tool">
+          <span id="total"></span>
+          <span>yt-dlp <span id="ytv">…</span> <button id="update">Update</button></span>
+        </div>
+      </section>
+    </main>
+    <!-- preload="none": nothing is fetched until we actually play -->
+    <audio id="audio" preload="none" crossorigin="anonymous"></audio>
+  </body>
+</html>

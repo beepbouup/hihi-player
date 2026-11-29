@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- hihi player: black rounded square, one white music note (same shape as the in-app icon). -->
+  <rect width="512" height="512" rx="112" fill="#141414"/>
+  <g transform="translate(109 96) scale(13.33)" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="6" cy="17" r="3" fill="#fff"/>
+    <circle cx="16" cy="17" r="3" fill="#fff"/>
+    <path d="M9 17v-13h10v13M9 8h10" fill="none"/>
+  </g>
+</svg>
